@@ -6,6 +6,7 @@ const envSchema = z.object({
     .string()
     .url()
     .transform((value) => value.replace(/\/$/, "")),
+  GOOGLE_SITE_VERIFICATION: z.string().trim().min(1).optional(),
 });
 
 export const env = envSchema.parse(process.env);
