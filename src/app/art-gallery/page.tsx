@@ -10,18 +10,18 @@ import type { PublicCreativeWork } from "@/lib/public-content-types";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Creative Gallery | Vansh Rathod",
+  title: "Creative Gallery",
   description: "A collection of Vansh Rathod's artwork and creative media.",
   alternates: {
     canonical: "/art-gallery",
   },
   openGraph: {
-    title: "Creative Gallery | Vansh Rathod",
+    title: "Creative Gallery",
     description: "A collection of Vansh Rathod's artwork and creative media.",
     url: "/art-gallery",
   },
   twitter: {
-    title: "Creative Gallery | Vansh Rathod",
+    title: "Creative Gallery",
     description: "A collection of Vansh Rathod's artwork and creative media.",
   },
 };

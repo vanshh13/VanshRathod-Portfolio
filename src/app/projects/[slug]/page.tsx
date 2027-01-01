@@ -79,24 +79,47 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  if (!project) return { title: "Project not found | Vansh Rathod" };
+  if (!project) {
+    return {
+      title: "Project not found",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  const title = `${project.title} | Vansh Rathod`;
-  const description = project.summary ?? `${project.title} project details.`;
+  const title = project.title;
+  const description = project.summary
+    ? truncateDescription(project.summary)
+    : `${project.title} project details and technologies.`;
+  const image = project.coverUrl
+    ? { url: project.coverUrl, alt: project.coverAltText ?? project.title }
+    : { url: "/opengraph-image", alt: "Vansh Rathod portfolio" };
+  const canonical = `/projects/${encodeURIComponent(project.slug)}`;
 
   return {
     title,
     description,
-    alternates: { canonical: `/projects/${project.slug}` },
+    alternates: { canonical },
     openGraph: {
       title,
       description,
-      type: "article",
-      images: project.coverUrl
-        ? [{ url: project.coverUrl, alt: project.coverAltText ?? project.title }]
-        : undefined,
+      type: "website",
+      url: canonical,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image.url],
     },
   };
+}
+
+function truncateDescription(value: string): string {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  return normalized.length > 160
+    ? `${normalized.slice(0, 157).trimEnd()}...`
+    : normalized;
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

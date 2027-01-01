@@ -71,7 +71,20 @@ export function AnalyticsConsent() {
   const ingestionQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
-    if (!ready || consent !== "accepted" || pathname.startsWith("/detective-admin")) {
+    const hostname = window.location.hostname;
+    const isLocalHost =
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "::1" ||
+      hostname === "[::1]" ||
+      hostname.endsWith(".localhost");
+
+    if (
+      !ready ||
+      isLocalHost ||
+      consent !== "accepted" ||
+      pathname.startsWith("/detective-admin")
+    ) {
       return;
     }
 
