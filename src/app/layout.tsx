@@ -23,9 +23,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.SITE_URL),
-  title: "Vansh Rathod | Portfolio",
+  title: {
+    default: "Vansh Rathod | Software Developer",
+    template: "%s | Vansh Rathod",
+  },
   description:
-    "Computer Engineering graduate and software developer building practical web applications and full-stack solutions.",
+    "Portfolio of Vansh Rathod, a software developer and Computer Engineering graduate, featuring full-stack projects, technical skills, and creative work.",
+  applicationName: "Vansh Rathod Portfolio",
+  authors: [{ name: "Vansh Rathod", url: env.SITE_URL }],
+  creator: "Vansh Rathod",
+  publisher: "Vansh Rathod",
   icons: {
     icon: "/site-favicon",
     shortcut: "/site-favicon",
@@ -34,9 +41,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Vansh Rathod | Portfolio",
+    title: "Vansh Rathod | Software Developer",
     description:
-      "Explore Vansh Rathod's software projects, professional background, and creative work.",
+      "Explore software projects, technical skills, and creative work by Vansh Rathod, a software developer and Computer Engineering graduate.",
     type: "website",
     url: "/",
     siteName: "Vansh Rathod | Portfolio",
@@ -51,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vansh Rathod | Portfolio",
+    title: "Vansh Rathod | Software Developer",
     description:
-      "Explore Vansh Rathod's software projects, professional background, and creative work.",
+      "Explore software projects, technical skills, and creative work by Vansh Rathod, a software developer and Computer Engineering graduate.",
     images: ["/opengraph-image"],
   },
 };

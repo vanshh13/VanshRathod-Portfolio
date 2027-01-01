@@ -23,6 +23,7 @@ import type {
   PublicCareerEntry,
   PublicSkillCatalog,
 } from "@/lib/public-content-types";
+import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -144,6 +145,24 @@ async function ProfileContent({ result }: { result: Promise<ProfileResult> }) {
   const profileResult = await result;
   return (
     <>
+      {profileResult.data ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: profileResult.data.fullName,
+              url: env.SITE_URL,
+              jobTitle: profileResult.data.professionalTitle,
+              description:
+                profileResult.data.professionalSummary ??
+                profileResult.data.introduction,
+              sameAs: profileResult.data.socialLinks.map((link) => link.url),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
       {profileResult.usedFallback ? <FallbackNotice /> : null}
       <HeroSection profile={profileResult.data} />
     </>

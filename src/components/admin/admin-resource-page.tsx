@@ -23,6 +23,7 @@ import {
 import { AdminApiError, adminRequest } from "@/lib/admin-api";
 import { ProjectContentEditor } from "@/components/admin/project-content-editor";
 import { CreativeMediaPreview } from "@/components/admin/creative-media-preview";
+import { AnalyticsReset } from "@/components/admin/analytics-reset";
 import {
   formatMediaTypeLabel,
   slugifyCreativeTitle,
@@ -1154,7 +1155,10 @@ export function AdminResourcePage({ section }: { section: AdminSection }) {
       ) : null}
       {section === "analytics" && query.data !== undefined ? (
         report ? (
-          <AnalyticsReportView report={report} />
+          <>
+            <AnalyticsReportView report={report} />
+            <AnalyticsReset />
+          </>
         ) : (
           <p role="alert" className="mt-8 rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm">
             The analytics endpoint returned an invalid report.
