@@ -37,7 +37,8 @@ export function HeroSection({ profile }: HeroSectionProps) {
     );
   }
 
-  const name = profile.displayName ?? profile.fullName;
+  const name =
+    profile.fullName.trim() || profile.displayName?.trim() || "Portfolio";
   const titles = profile.titles
     .slice()
     .sort((left, right) => left.displayOrder - right.displayOrder)

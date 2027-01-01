@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Vansh Rathod", url: env.SITE_URL }],
   creator: "Vansh Rathod",
   publisher: "Vansh Rathod",
+  verification: env.GOOGLE_SITE_VERIFICATION
+    ? { google: env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   icons: {
     icon: "/site-favicon",
     shortcut: "/site-favicon",
